@@ -52,6 +52,8 @@ local servers = {
     "rust_analyzer",
     "tinymist",
     "harper_ls",
+    "biome",
+    "cssls",
 }
 
 for _, server in ipairs(servers) do
@@ -59,6 +61,16 @@ for _, server in ipairs(servers) do
         capabilities = blink_capabilities,
     })
 end
+
+vim.filetype.add({ extension = { pcss = "postcss", postcss = "postcss" } })
+
+-- No maintained PostCSS server exists, so cssls handles PostCSS files too
+vim.lsp.config("cssls", {
+    filetypes = { "css", "scss", "less", "postcss" },
+    settings = {
+        css = { validate = true, lint = { unknownAtRules = "ignore" } },
+    },
+})
 
 vim.lsp.enable(servers)
 
