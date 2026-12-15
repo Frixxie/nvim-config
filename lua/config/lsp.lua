@@ -14,8 +14,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
         local bufnr = ev.buf
         local opts = { buffer = bufnr }
 
-        vim.bo[bufnr].omnifunc = "v:lua.vim.lsp.omnifunc"
-
         if client:supports_method("textDocument/inlayHint") then
             vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
         end

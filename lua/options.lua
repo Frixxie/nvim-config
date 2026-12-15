@@ -1,5 +1,5 @@
 local undodir = vim.fn.stdpath("state") .. "/undo"
-vim.fn.mkdir(undodir, "p")
+vim.fs.mkdir(undodir, { parents = true })
 vim.opt.undodir = undodir
 vim.opt.undofile = true
 
@@ -19,6 +19,8 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.cursorline = true
 vim.opt.inccommand = "split"
+vim.opt.autoread = true
+vim.opt.shortmess:append("u")
 
 vim.opt.splitbelow = true
 vim.opt.splitright = true
@@ -47,19 +49,11 @@ vim.g.markdown_fenced_languages = {
     "ts=typescript",
 }
 
-vim.api.nvim_create_autocmd("TextYankPost", {
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
     callback = function()
-        vim.hl.on_yank({ on_visual = true })
+        vim.hl.hl_op({ on_visual = true })
     end,
 })
 
 vim.g.loaded_ruby_provider = 0
 vim.g.loaded_perl_provider = 0
-
-vim.api.nvim_create_user_command("PackUpdate", function()
-    vim.pack.update()
-end, {})
-
-vim.api.nvim_create_user_command("PackDel", function(opts)
-    vim.pack.del({ opts.args })
-end, { nargs = 1 })

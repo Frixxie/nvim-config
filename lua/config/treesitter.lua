@@ -45,6 +45,6 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("FileType", {
     pattern = { "haskell", "lhaskell" },
     callback = function(args)
-        vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        vim.bo[args.buf].indentexpr = require("nvim-treesitter").indentexpr
     end,
 })

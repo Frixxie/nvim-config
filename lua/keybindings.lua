@@ -1,6 +1,5 @@
-vim.keymap.set("n", "<CR>", ":nohlsearch<CR>", { silent = true })
+vim.keymap.set("n", { "<CR>", "<leader>n" }, ":nohlsearch<CR>", { silent = true })
 vim.keymap.set("n", "<leader>r<space>", "mm:%s/[\t ]*$//g<CR>:noh<CR>'mzz", {})
-vim.keymap.set("n", "<leader>n", ":noh<cr>", {})
 vim.keymap.set("n", "<leader>w", ":w!<cr>", {})
 vim.keymap.set("n", "<leader>o", ":Oil<cr>", {})
 vim.keymap.set("n", "<leader>p", ":FzfLua files<cr>", {})
