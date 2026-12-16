@@ -14,7 +14,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 })
 
 vim.pack.add({
-    gh("echasnovski/mini.nvim"),
+    gh("nvim-mini/mini.nvim"),
     gh("navarasu/onedark.nvim"),
     gh("stevearc/oil.nvim"),
     gh("ibhagwan/fzf-lua"),
@@ -22,7 +22,7 @@ vim.pack.add({
     gh("saghen/blink.lib"),
     { src = gh("saghen/blink.cmp"), version = "main" },
     gh("neovim/nvim-lspconfig"),
-    gh("williamboman/mason.nvim"),
+    gh("mason-org/mason.nvim"),
     gh("nvim-treesitter/nvim-treesitter")
 })
 
