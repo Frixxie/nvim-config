@@ -41,7 +41,4 @@ require("config/treesitter")
 
 require("status")
 
-vim.opt.completeopt = { "menu", "menuone", "noinsert", "fuzzy" }
-vim.opt.pumborder = "rounded"
-
 require('vim._core.ui2').enable({})

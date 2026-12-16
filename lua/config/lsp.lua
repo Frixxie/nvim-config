@@ -1,9 +1,5 @@
 require("mason").setup()
 
-vim.env.PATH = vim.fn.stdpath("data") .. "/mason/bin:" .. vim.env.PATH
-
-local blink_capabilities = require("blink.cmp").get_lsp_capabilities()
-
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(ev)
         local client = vim.lsp.get_client_by_id(ev.data.client_id)
@@ -53,14 +49,6 @@ local servers = {
     "biome",
     "cssls",
 }
-
-for _, server in ipairs(servers) do
-    vim.lsp.config(server, {
-        capabilities = blink_capabilities,
-    })
-end
-
-vim.filetype.add({ extension = { pcss = "postcss", postcss = "postcss" } })
 
 -- No maintained PostCSS server exists, so cssls handles PostCSS files too
 vim.lsp.config("cssls", {
