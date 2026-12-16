@@ -62,20 +62,10 @@ vim.lsp.enable(servers)
 
 
 function ToggleCopilot()
-    local clients = vim.lsp.get_clients({ name = "copilot" })
-    if #clients > 0 then
-        for _, client in ipairs(clients) do
-            client:stop()
-        end
-        _G.copilot_enabled = false
-        vim.lsp.inline_completion.enable(false)
-        vim.notify("Copilot disabled")
-    else
-        vim.lsp.enable("copilot")
-        vim.lsp.inline_completion.enable()
-        _G.copilot_enabled = true
-        vim.notify("Copilot enabled")
-    end
+    local enable = not vim.lsp.is_enabled("copilot")
+    vim.lsp.enable("copilot", enable)
+    vim.lsp.inline_completion.enable(enable)
+    vim.notify(enable and "Copilot enabled" or "Copilot disabled")
 end
 
 vim.keymap.set("i", "<C-l>", function()

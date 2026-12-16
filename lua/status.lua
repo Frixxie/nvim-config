@@ -7,8 +7,8 @@ local function jj_refresh()
     end
 
     vim.system(
-        { "jj", "log", "--no-graph", "-r", "@", "-T",
-            "if(bookmarks, bookmarks, change_id.short(8)) ++ \" \" ++ count(::@ & ~::trunk())" },
+        { "jj", "log", "--ignore-working-copy", "--no-graph", "-r", "@ | trunk()..@", "-T",
+            'if(current_working_copy, if(bookmarks, bookmarks, change_id.short(8)) ++ " ") ++ if(self.contained_in("trunk()..@"), "+")' },
         { text = true },
         function(obj)
             if obj.code ~= 0 or not obj.stdout then
@@ -18,11 +18,12 @@ local function jj_refresh()
                 end)
                 return
             end
-            local output = vim.trim(obj.stdout)
-            local name, count = output:match("^(.+)%s+(%d+)$")
+            -- One "+" per commit between trunk and @
+            local name, ahead = vim.trim(obj.stdout):match("^(.-)%s*(%+*)$")
             vim.schedule(function()
-                jj_status = name or output
-                jj_ahead = tonumber(count) or 0
+                jj_status = name
+                jj_ahead = #ahead
+                vim.cmd.redrawstatus()
             end)
         end
     )
@@ -52,21 +53,22 @@ _G.DiagStatus = function()
     if counts[1] > 0 then parts[#parts + 1] = "E:" .. counts[1] end
     if counts[2] > 0 then parts[#parts + 1] = "W:" .. counts[2] end
     if counts[4] > 0 then parts[#parts + 1] = "H:" .. counts[4] end
+    if #parts == 0 then
+        return ""
+    end
     return "[" .. table.concat(parts, " ") .. "]"
 end
-
-_G.copilot_enabled = false
 
 _G.LspStatus = function()
     local clients = vim.lsp.get_clients({ bufnr = 0 })
     local names = {}
     for _, client in ipairs(clients) do
-        if client.name ~= "copilot" and client.name ~= "GitHub Copilot" then
+        if client.name ~= "copilot" then
             names[#names + 1] = client.name
         end
     end
 
-    local copilot_indicator = _G.copilot_enabled and " [copilot]" or ""
+    local copilot_indicator = vim.lsp.is_enabled("copilot") and " [copilot]" or ""
     if #names == 0 then
         if copilot_indicator ~= "" then
             return copilot_indicator:sub(2)

@@ -1,10 +1,13 @@
 local gh = function(x) return "https://github.com/" .. x end
 
 
--- Run TSUpdate after treesitter is installed or updated
+-- Parsers are installed by ts.install() at startup, so only updates need :TSUpdate
 vim.api.nvim_create_autocmd("PackChanged", {
     callback = function(ev)
-        if ev.data.spec.name == "nvim-treesitter" and (ev.data.kind == "install" or ev.data.kind == "update") then
+        if ev.data.spec.name == "nvim-treesitter" and ev.data.kind == "update" then
+            if not ev.data.active then
+                vim.cmd.packadd("nvim-treesitter")
+            end
             vim.cmd("TSUpdate")
         end
     end,
